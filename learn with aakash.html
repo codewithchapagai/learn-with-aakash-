@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QPay - Digital Payment Platform</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #17213b;
+}
+
+header {
+    background: #101b3c;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #21c8d8;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #21c8d8;
+}
+
+.hero {
+    padding: 70px 8%;
+    background: linear-gradient(120deg, #233fbc, #4776ff);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.hero button, .btn {
+    background: #21c8d8;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hero-card {
+    background: white;
+    color: #17213b;
+    padding: 30px;
+    border-radius: 15px;
+    width: 280px;
+}
+
+.hero-card h2 {
+    color: #365cf5;
+    margin-bottom: 15px;
+}
+
+.container {
+    padding: 40px 8%;
+}
+
+.section-title {
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+}
+
+.balance {
+    background: linear-gradient(120deg, #365cf5, #21c8d8);
+    color: white;
+}
+
+.balance h2 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.actions button {
+    background: #365cf5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.actions button:hover {
+    background: #233fbc;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.feature {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.feature .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
+input {
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    width: 100%;
+}
+
+form button {
+    background: #365cf5;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #eaf0ff;
+}
+
+footer {
+    background: #101b3c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.notice {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        display: inline-block;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">QPay</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#features">Features</a>
+        <a href="#transactions">Transactions</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h1>Smart Payments.<br>Simple Life.</h1>
+        <p>
+            Welcome to QPay, your modern digital payment platform.
+            Send money, receive payments and manage your wallet
+            from one convenient place.
+        </p>
+        <button onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">
+            Explore Dashboard
+        </button>
+    </div>
+
+    <div class="hero-card">
+        <h2>QPay Wallet</h2>
+        <p>Available Balance</p>
+        <h2 id="heroBalance">NPR 25,450.00</h2>
+        <p>Account: **** 2048</p>
+    </div>
+</section>
+
+<section class="container" id="dashboard">
+    <h2 class="section-title">My Dashboard</h2>
+
+    <div class="dashboard">
+
+        <div class="card balance">
+            <h3>Available Balance</h3>
+            <h2 id="balance">NPR 25,450</h2>
+            <p>QPay Digital Wallet</p>
+        </div>
+
+        <div class="card">
+            <h3>Money Received</h3>
+            <h2 id="received">NPR 12,800</h2>
+        </div>
+
+        <div class="card">
+            <h3>Money Sent</h3>
+            <h2 id="sent">NPR 6,350</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Transactions</h3>
+            <h2 id="count">24</h2>
+        </div>
+
+    </div>
+
+    <div class="actions">
+        <button onclick="sendMoney()">Send Money</button>
+        <button onclick="receiveMoney()">Receive Money</button>
+        <button onclick="addMoney()">Add Money</button>
+        <button onclick="showQR()">My QR Code</button>
+    </div>
+</section>
+
+<section class="container" id="features">
+    <h2 class="section-title">Our Features</h2>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="icon">💸</div>
+            <h3>Send Money</h3>
+            <p>Send money easily using a recipient's details.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">📥</div>
+            <h3>Receive Money</h3>
+            <p>Receive payments through your digital wallet.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">📱</div>
+            <h3>Mobile Payments</h3>
+            <p>Manage your mobile payment transactions.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">🔒</div>
+            <h3>Security</h3>
+            <p>Designed with security-focused features.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">📊</div>
+            <h3>Transaction History</h3>
+            <p>Keep track of your payment activities.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">⚡</div>
+            <h3>Fast Payments</h3>
+            <p>A simple interface for convenient payments.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="section-title">Quick Payment</h2>
+
+    <div class="card">
+        <form id="paymentForm">
+            <input type="text" id="recipient"
+                placeholder="Enter recipient name" required>
+
+            <input type="number" id="amount"
+                placeholder="Enter amount in NPR"
+                min="1" step="1" required>
+
+            <button type="submit">Send Demo Payment</button>
+        </form>
+
+        <p class="notice">
+            Demo only. No real money is transferred.
+        </p>
+    </div>
+</section>
+
+<section class="container" id="transactions">
+    <h2 class="section-title">Recent Transactions</h2>
+
+    <div style="overflow-x:auto">
+        <table>
+            <thead>
+                <tr>
+                    <th>Recipient</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody id="transactionList">
+                <tr>
+                    <td>Riya Sharma</td>
+                    <td>Today</td>
+                    <td>Sent</td>
+                    <td>NPR 1,500</td>
+                </tr>
+
+                <tr>
+                    <td>Arun Magar</td>
+                    <td>Today</td>
+                    <td>Received</td>
+                    <td>NPR 2,000</td>
+                </tr>
+
+                <tr>
+                    <td>Sunita Thapa</td>
+                    <td>Yesterday</td>
+                    <td>Sent</td>
+                    <td>NPR 850</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<footer>
+    <h2>QPay</h2>
+    <p>Smart Payments. Simple Life.</p>
+    <p>© 2026 QPay. All Rights Reserved.</p>
+</footer>
+
+<script>
+let balance = 25450;
+let received = 12800;
+let sent = 6350;
+let count = 24;
+
+function updateDashboard() {
+    document.getElementById("balance").innerText =
+        "NPR " + balance.toLocaleString("en-IN");
+
+    document.getElementById("heroBalance").innerText =
+        "NPR " + balance.toLocaleString("en-IN", {
+            minimumFractionDigits: 2
+        });
+
+    document.getElementById("received").innerText =
+        "NPR " + received.toLocaleString("en-IN");
+
+    document.getElementById("sent").innerText =
+        "NPR " + sent.toLocaleString("en-IN");
+
+    document.getElementById("count").innerText = count;
+}
+
+function sendMoney() {
+    document.getElementById("recipient").focus();
+    document.getElementById("paymentForm").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function receiveMoney() {
+    let amount = Number(prompt("Enter amount to request:"));
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter a valid amount.");
+        return;
+    }
+
+    alert("Demo request created for NPR " + amount);
+}
+
+function addMoney() {
+    let amount = Number(prompt("Enter amount to add:"));
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter a valid amount.");
+        return;
+    }
+
+    balance += amount;
+    received += amount;
+    count++;
+
+    addTransaction("Wallet Top-up", "Received", amount);
+    updateDashboard();
+
+    alert("Demo wallet updated. No real money was added.");
+}
+
+function showQR() {
+    alert("QPay QR Code feature is coming soon!");
+}
+
+document.getElementById("paymentForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let recipient =
+        document.getElementById("recipient").value.trim();
+
+    let amount =
+        Number(document.getElementById("amount").value);
+
+    if (!recipient || !Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter valid payment details.");
+        return;
+    }
+
+    if (amount > balance) {
+        alert("Insufficient wallet balance!");
+        return;
+    }
+
+    balance -= amount;
+    sent += amount;
+    count++;
+
+    addTransaction(recipient, "Sent", amount);
+    updateDashboard();
+
+    alert("Demo payment completed successfully!");
+
+    this.reset();
+});
+
+function addTransaction(name, type, amount) {
+
+    let table = document.getElementById("transactionList");
+    let row = table.insertRow(0);
+
+    let date = new Date().toLocaleDateString();
+
+    row.insertCell(0).innerText = name;
+    row.insertCell(1).innerText = date;
+    row.insertCell(2).innerText = type;
+    row.insertCell(3).innerText =
+        "NPR " + amount.toLocaleString("en-IN");
+}
+
+updateDashboard();
+</script>
+
+</body>
+</html>
